@@ -3,36 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Storm Hawks — Full-time severe weather intercept and atmospheric research team. Live streaming, real-time NWS spotter reporting, and ground-truth telemetry.">
-  <title>Storm Hawks — Severe Weather Intercept & Research Team</title>
+  <meta name="description" content="Storm Hawks — Full-time severe weather intercept and atmospheric telemetry team. Real-time NEXRAD radar overlay, live Doppler velocity scans, and NWS spotter reporting.">
+  <title>STORM HAWKS // Severe Weather Intercept & Telemetry Command</title>
 
   <!-- Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
-       1. CORE RESET & VARIABLES
+       1. CORE DESIGN SYSTEM & OPERATIONAL THEMING
        ========================================================================== */
     :root {
-      /* Color Palette: Dark, Operational, High Contrast */
-      --bg-base: #0a0e14;
-      --bg-surface: #111720;
-      --bg-surface-elevated: #17202c;
-      --bg-surface-hover: #1e293b;
+      /* Deep Tactical Color System */
+      --bg-base: #06090e;
+      --bg-surface: #0b1017;
+      --bg-surface-elevated: #111822;
+      --bg-surface-hover: #182230;
+      --bg-glass: rgba(11, 16, 23, 0.85);
 
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.07);
       --border-medium: rgba(255, 255, 255, 0.14);
-      --border-active: #3b82f6;
+      --border-strong: rgba(56, 189, 248, 0.35);
 
-      --accent-blue: #2563eb;
-      --accent-blue-hover: #1d4ed8;
-      --accent-blue-glow: rgba(37, 99, 235, 0.15);
+      --accent-blue: #1d4ed8;
+      --accent-blue-bright: #3b82f6;
       --accent-cyan: #0284c7;
       --accent-cyan-light: #38bdf8;
+      --accent-cyan-glow: rgba(56, 189, 248, 0.15);
 
-      --text-main: #f8fafc;
+      /* Severe Weather Palette */
+      --radar-green: #10b981;
+      --radar-yellow: #f59e0b;
+      --radar-red: #ef4444;
+      --radar-purple: #d946ef;
+
+      --text-primary: #f8fafc;
       --text-muted: #cbd5e1;
       --text-subtle: #94a3b8;
       --text-dim: #64748b;
@@ -43,13 +50,13 @@
       --status-warning: #f59e0b;
 
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Fira Code', SFMono-Regular, Consolas, monospace;
+      --font-mono: 'JetBrains Mono', SFMono-Regular, Consolas, monospace;
 
-      --radius-sm: 4px;
-      --radius-md: 8px;
-      --radius-lg: 12px;
+      --radius-sm: 3px;
+      --radius-md: 6px;
+      --radius-lg: 10px;
 
-      --max-width: 1200px;
+      --max-width: 1280px;
       --header-height: 72px;
 
       --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -65,7 +72,7 @@
       scroll-behavior: smooth;
       font-size: 16px;
       background-color: var(--bg-base);
-      color: var(--text-main);
+      color: var(--text-primary);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -73,23 +80,20 @@
 
     body {
       min-height: 100vh;
-      line-height: 1.6;
+      line-height: 1.5;
       overflow-x: hidden;
     }
 
-    /* Selection */
     ::selection {
-      background-color: var(--accent-blue);
+      background-color: var(--accent-cyan);
       color: #ffffff;
     }
 
-    /* Focus States */
     :focus-visible {
       outline: 2px solid var(--accent-cyan-light);
       outline-offset: 3px;
     }
 
-    /* Container */
     .container {
       width: 100%;
       max-width: var(--max-width);
@@ -97,52 +101,91 @@
       padding: 0 1.5rem;
     }
 
-    /* Typography Utilities */
     .font-mono {
       font-family: var(--font-mono);
     }
 
+    /* Crosshair & Tactical Frames */
+    .tactical-frame {
+      position: relative;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .tactical-frame::before,
+    .tactical-frame::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-color: var(--accent-cyan-light);
+      pointer-events: none;
+      opacity: 0.4;
+      transition: var(--transition);
+    }
+
+    .tactical-frame::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--accent-cyan-light);
+      border-left: 2px solid var(--accent-cyan-light);
+    }
+
+    .tactical-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--accent-cyan-light);
+      border-right: 2px solid var(--accent-cyan-light);
+    }
+
+    .tactical-frame:hover::before,
+    .tactical-frame:hover::after {
+      opacity: 1;
+    }
+
+    /* Section Headers */
     .section-tag {
       font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent-cyan-light);
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.625rem;
       margin-bottom: 0.75rem;
     }
 
     .section-tag::before {
       content: "";
       display: inline-block;
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
       background-color: var(--accent-cyan-light);
-      border-radius: 1px;
+      box-shadow: 0 0 8px var(--accent-cyan-light);
     }
 
     .section-title {
       font-size: 2.25rem;
       font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--text-main);
-      line-height: 1.25;
-      margin-bottom: 1rem;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 0.875rem;
     }
 
     @media (max-width: 768px) {
-      .section-title {
-        font-size: 1.75rem;
-      }
+      .section-title { font-size: 1.75rem; }
     }
 
     .section-desc {
       font-size: 1.0625rem;
       color: var(--text-muted);
-      max-width: 680px;
+      max-width: 720px;
+      line-height: 1.6;
     }
 
     /* Buttons */
@@ -152,56 +195,56 @@
       justify-content: center;
       gap: 0.625rem;
       padding: 0.75rem 1.375rem;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      letter-spacing: 0.02em;
+      border-radius: var(--radius-sm);
       text-decoration: none;
       transition: var(--transition);
       cursor: pointer;
       border: 1px solid transparent;
       white-space: nowrap;
+      text-transform: uppercase;
     }
 
     .btn-primary {
-      background-color: var(--accent-blue);
+      background-color: var(--accent-blue-bright);
       color: #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-blue-hover);
+      background-color: var(--accent-blue);
       transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
     }
 
     .btn-secondary {
       background-color: var(--bg-surface-elevated);
-      color: var(--text-main);
+      color: var(--text-primary);
       border-color: var(--border-medium);
     }
 
     .btn-secondary:hover {
       background-color: var(--bg-surface-hover);
-      border-color: var(--text-subtle);
+      border-color: var(--accent-cyan-light);
       transform: translateY(-1px);
     }
 
     .btn-outline {
       background-color: transparent;
-      color: var(--text-main);
+      color: var(--text-primary);
       border-color: var(--border-medium);
     }
 
     .btn-outline:hover {
       border-color: var(--accent-cyan-light);
       color: var(--accent-cyan-light);
+      background-color: rgba(56, 189, 248, 0.05);
     }
 
-    .btn-sm {
-      padding: 0.45rem 0.875rem;
-      font-size: 0.8125rem;
-    }
-
-    /* Operational Status Dots */
+    /* Status Indicators */
     .status-dot {
       width: 8px;
       height: 8px;
@@ -210,45 +253,84 @@
       flex-shrink: 0;
     }
 
-    .dot-offline {
-      background-color: var(--status-offline);
-    }
-
+    .dot-offline { background-color: var(--status-offline); }
     .dot-live {
       background-color: var(--status-live);
       box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
-      animation: pulse-red 1.8s infinite;
+      animation: pulse-red 1.6s infinite;
     }
-
     .dot-active {
       background-color: var(--status-active);
       box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: pulse-green 1.8s infinite;
+      animation: pulse-green 1.6s infinite;
     }
 
     @keyframes pulse-red {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-      70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8); }
+      70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
       100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
 
     @keyframes pulse-green {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
     /* ==========================================================================
-       2. HEADER & NAVIGATION
+       2. TOP TELEMETRY TICKER BAR
+       ========================================================================== */
+    .ticker-bar {
+      background-color: #030508;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.375rem 0;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      white-space: nowrap;
+      animation: ticker-scroll 35s linear infinite;
+    }
+
+    .ticker-inner:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ticker-val {
+      color: var(--accent-cyan-light);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGATION
        ========================================================================== */
     .header {
       position: sticky;
       top: 0;
       z-index: 100;
       height: var(--header-height);
-      background-color: rgba(10, 14, 20, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -264,19 +346,20 @@
       align-items: center;
       gap: 0.875rem;
       text-decoration: none;
-      color: var(--text-main);
+      color: var(--text-primary);
     }
 
     .logo-mark {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       background-color: var(--bg-surface-elevated);
       border: 1px solid var(--border-medium);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--accent-cyan-light);
+      position: relative;
     }
 
     .logo-mark svg {
@@ -291,17 +374,18 @@
 
     .brand-title {
       font-size: 1.125rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+      font-weight: 900;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       line-height: 1.1;
     }
 
     .brand-sub {
       font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      color: var(--text-subtle);
-      letter-spacing: 0.08em;
+      font-size: 0.65rem;
+      color: var(--accent-cyan-light);
+      letter-spacing: 0.1em;
+      font-weight: 600;
     }
 
     .nav-links {
@@ -314,27 +398,29 @@
     .nav-link {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.9375rem;
-      font-weight: 500;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       transition: var(--transition);
       position: relative;
-      padding: 0.25rem 0;
+      padding: 0.375rem 0;
     }
 
     .nav-link:hover,
     .nav-link.active {
-      color: var(--text-main);
+      color: var(--text-primary);
     }
 
     .nav-link.active::after {
       content: "";
       position: absolute;
-      bottom: -4px;
+      bottom: 0;
       left: 0;
       width: 100%;
       height: 2px;
       background-color: var(--accent-cyan-light);
-      border-radius: 2px;
+      box-shadow: 0 0 8px var(--accent-cyan-light);
     }
 
     .header-actions {
@@ -350,55 +436,53 @@
       padding: 0.375rem 0.75rem;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 9999px;
+      border-radius: var(--radius-sm);
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       color: var(--text-subtle);
       transition: var(--transition);
     }
 
     .status-pill.is-live {
-      border-color: rgba(239, 68, 68, 0.4);
-      background-color: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.5);
+      background-color: rgba(239, 68, 68, 0.12);
       color: #fca5a5;
     }
 
     .toggle-demo-btn {
-      background-color: rgba(255, 255, 255, 0.04);
-      border: 1px dashed var(--border-medium);
-      color: var(--text-subtle);
-      padding: 0.375rem 0.75rem;
+      background-color: rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--border-medium);
+      color: var(--accent-cyan-light);
+      padding: 0.4rem 0.875rem;
       border-radius: var(--radius-sm);
       font-family: var(--font-mono);
       font-size: 0.75rem;
+      font-weight: 700;
       cursor: pointer;
       transition: var(--transition);
+      text-transform: uppercase;
     }
 
     .toggle-demo-btn:hover {
-      background-color: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
+      background-color: rgba(56, 189, 248, 0.18);
       border-color: var(--accent-cyan-light);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
     }
 
     .mobile-nav-toggle {
       display: none;
       background: none;
       border: none;
-      color: var(--text-main);
+      color: var(--text-primary);
       cursor: pointer;
       padding: 0.5rem;
     }
 
     @media (max-width: 992px) {
-      .nav-links {
-        display: none;
-      }
-      .mobile-nav-toggle {
-        display: block;
-      }
+      .nav-links { display: none; }
+      .mobile-nav-toggle { display: block; }
 
       .nav-links.mobile-open {
         display: flex;
@@ -411,43 +495,47 @@
         border-bottom: 1px solid var(--border-medium);
         padding: 1.5rem;
         gap: 1.25rem;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        box-shadow: 0 16px 32px rgba(0,0,0,0.8);
       }
     }
 
     /* ==========================================================================
-       3. HERO SECTION
+       4. HERO SECTION WITH OPERATIONAL GRAPHICS
        ========================================================================== */
     .hero {
       position: relative;
-      padding: 6rem 0 4.5rem 0;
+      padding: 6.5rem 0 5rem 0;
       border-bottom: 1px solid var(--border-subtle);
       overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.08) 0%, transparent 65%);
+      background:
+        radial-gradient(circle at 75% 20%, rgba(2, 132, 199, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 25% 80%, rgba(37, 99, 235, 0.08) 0%, transparent 60%);
     }
 
-    /* Background Grid Pattern */
-    .hero::before {
-      content: "";
+    .hero-grid-overlay {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       background-image:
-        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
+        linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 50px 50px;
       pointer-events: none;
-      z-index: 0;
     }
 
-    .hero-container {
+    .hero-content {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       display: grid;
-      grid-template-columns: 1fr;
-      max-width: 900px;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 992px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
     }
 
     .hero-badge-wrap {
@@ -458,91 +546,84 @@
       display: inline-flex;
       align-items: center;
       gap: 0.625rem;
-      padding: 0.4rem 0.875rem;
+      padding: 0.45rem 0.9375rem;
       border-radius: var(--radius-sm);
       background-color: var(--bg-surface);
       border: 1px solid var(--border-medium);
       font-family: var(--font-mono);
       font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
     }
 
     .hero-title {
       font-size: 3.5rem;
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      color: var(--text-main);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
       margin-bottom: 1.5rem;
     }
 
     @media (max-width: 768px) {
-      .hero {
-        padding: 4rem 0 3rem 0;
-      }
-      .hero-title {
-        font-size: 2.25rem;
-      }
+      .hero-title { font-size: 2.25rem; }
     }
 
     .hero-lead {
       font-size: 1.1875rem;
       line-height: 1.65;
       color: var(--text-muted);
-      margin-bottom: 2.25rem;
-      max-width: 760px;
+      margin-bottom: 2.5rem;
     }
 
     .hero-ctas {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
-      margin-bottom: 3.5rem;
     }
 
-    .hero-stats-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border-subtle);
+    /* Radar Scope Widget in Hero Right */
+    .hero-radar-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
-    @media (max-width: 768px) {
-      .hero-stats-bar {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.25rem;
-      }
-    }
-
-    .stat-item {
+    .hero-radar-header {
       display: flex;
-      flex-direction: column;
-    }
-
-    .stat-value {
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
       font-family: var(--font-mono);
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.2;
+      font-size: 0.75rem;
     }
 
-    .stat-label {
-      font-size: 0.8125rem;
-      color: var(--text-subtle);
-      margin-top: 0.25rem;
-      font-weight: 500;
+    .hero-radar-canvas-container {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #03060a;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero-radar-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     /* ==========================================================================
-       4. SITUATIONAL AWARENESS / LIVE STATUS STRIP
+       5. SITUATIONAL AWARENESS STRIP & LIVE FEED
        ========================================================================== */
     .status-section {
-      padding: 4rem 0;
+      padding: 5rem 0;
       background-color: var(--bg-base);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -555,32 +636,18 @@
     }
 
     @media (max-width: 1024px) {
-      .status-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .status-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 576px) {
-      .status-grid {
-        grid-template-columns: 1fr;
-      }
+      .status-grid { grid-template-columns: 1fr; }
     }
 
     .status-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
+      padding: 1.375rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: var(--transition);
-      position: relative;
-    }
-
-    .status-card:hover {
-      border-color: var(--border-medium);
-      background-color: var(--bg-surface-elevated);
     }
 
     .status-card-header {
@@ -593,20 +660,18 @@
     .status-card-title {
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-subtle);
     }
 
     .status-card-value {
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
       margin-bottom: 0.375rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      letter-spacing: -0.01em;
     }
 
     .status-card-sub {
@@ -615,17 +680,18 @@
       color: var(--text-dim);
     }
 
-    /* Stream Embed Container Preview */
+    /* Live Stream Video Player HUD */
     .stream-preview-wrapper {
       margin-top: 2.5rem;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-medium);
       border-radius: var(--radius-lg);
       overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
     }
 
     .stream-header {
-      padding: 0.875rem 1.25rem;
+      padding: 1rem 1.5rem;
       background-color: var(--bg-surface-elevated);
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
@@ -636,18 +702,18 @@
     .stream-title-text {
       font-family: var(--font-mono);
       font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-main);
+      font-weight: 700;
+      color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 0.625rem;
+      gap: 0.75rem;
     }
 
     .stream-viewport {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background-color: #05070a;
+      background-color: #030508;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -657,7 +723,7 @@
     }
 
     .stream-offline-box {
-      max-width: 440px;
+      max-width: 480px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -665,10 +731,10 @@
     }
 
     .stream-icon {
-      width: 56px;
-      height: 56px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      background-color: var(--bg-surface);
+      background-color: var(--bg-surface-elevated);
       border: 1px solid var(--border-medium);
       display: flex;
       align-items: center;
@@ -677,17 +743,18 @@
     }
 
     .stream-offline-heading {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-size: 1.375rem;
+      font-weight: 800;
+      color: var(--text-primary);
     }
 
     .stream-offline-text {
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
       color: var(--text-subtle);
+      line-height: 1.55;
     }
 
-    /* Live Stream Video Simulation (when active) */
+    /* Live HUD Overlay Animation */
     .stream-live-video {
       display: none;
       width: 100%;
@@ -695,35 +762,66 @@
       position: absolute;
       top: 0;
       left: 0;
-      background: linear-gradient(135deg, #09131d 0%, #152538 100%);
+      background: radial-gradient(circle at 50% 50%, #0d1e30 0%, #04080e 100%);
       align-items: center;
       justify-content: center;
       flex-direction: column;
     }
 
-    .stream-live-video.is-active {
+    .stream-live-video.is-active { display: flex; }
+
+    .hud-overlay {
+      position: absolute;
+      inset: 1.5rem;
+      pointer-events: none;
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background-color: rgba(0, 0, 0, 0.6);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #4ade80;
+    }
+
+    .hud-bottom {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background-color: rgba(0, 0, 0, 0.6);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-cyan-light);
     }
 
     /* ==========================================================================
-       5. TEAM SECTION ("HAWK SQUAD")
+       6. HAWK SQUAD / CREW ROSTER
        ========================================================================== */
     .team-section {
-      padding: 5rem 0;
+      padding: 5.5rem 0;
       background-color: var(--bg-base);
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .team-category-title {
       font-family: var(--font-mono);
-      font-size: 0.875rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 0.8125rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--text-subtle);
-      margin: 2.5rem 0 1.25rem 0;
+      color: var(--accent-cyan-light);
+      margin: 3rem 0 1.5rem 0;
       padding-bottom: 0.5rem;
       border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .team-grid {
@@ -733,44 +831,36 @@
     }
 
     @media (max-width: 992px) {
-      .team-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 640px) {
-      .team-grid {
-        grid-template-columns: 1fr;
-      }
+      .team-grid { grid-template-columns: 1fr; }
     }
 
     .member-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.5rem;
+      padding: 1.625rem;
       display: flex;
       flex-direction: column;
-      transition: var(--transition);
-      position: relative;
+      justify-content: space-between;
     }
 
     .member-card:hover {
       border-color: var(--border-medium);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     }
 
-    .member-header {
+    .member-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
     }
 
     .member-avatar {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: var(--radius-sm);
       background-color: var(--bg-surface-elevated);
       border: 1px solid var(--border-medium);
@@ -778,50 +868,63 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 1.125rem;
+      font-weight: 800;
+      font-size: 1rem;
       color: var(--accent-cyan-light);
     }
 
-    .member-role-badge {
+    .member-callsign {
       font-family: var(--font-mono);
       font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-subtle);
+      background-color: var(--bg-base);
       padding: 0.25rem 0.5rem;
       border-radius: var(--radius-sm);
-      background-color: var(--bg-surface-elevated);
       border: 1px solid var(--border-subtle);
-      color: var(--accent-cyan-light);
     }
 
     .member-name {
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
       margin-bottom: 0.25rem;
     }
 
-    .member-title {
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--text-subtle);
-      margin-bottom: 0.875rem;
+    .member-role {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-cyan-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
     }
 
     .member-bio {
       font-size: 0.875rem;
       color: var(--text-muted);
-      line-height: 1.55;
-      flex-grow: 1;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .member-equip {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--text-dim);
+      border-top: 1px dashed var(--border-subtle);
+      padding-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     /* ==========================================================================
-       6. CHASE LOG SECTION
+       7. CHASE LOG & TELEMETRY CHARTS
        ========================================================================== */
     .chase-log-section {
-      padding: 5rem 0;
+      padding: 5.5rem 0;
       background-color: var(--bg-base);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -834,25 +937,14 @@
     }
 
     @media (max-width: 992px) {
-      .chase-grid {
-        grid-template-columns: 1fr;
-      }
+      .chase-grid { grid-template-columns: 1fr; }
     }
 
     .log-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
+      padding: 1.75rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: var(--transition);
-    }
-
-    .log-card:hover {
-      border-color: var(--border-medium);
-      transform: translateY(-2px);
     }
 
     .log-header {
@@ -862,11 +954,11 @@
       margin-bottom: 1rem;
     }
 
-    .log-type-badge {
+    .log-badge {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
+      font-size: 0.6875rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       padding: 0.25rem 0.625rem;
       border-radius: var(--radius-sm);
       text-transform: uppercase;
@@ -898,17 +990,16 @@
 
     .log-title {
       font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-weight: 800;
+      color: var(--text-primary);
       margin-bottom: 0.5rem;
-      line-height: 1.3;
     }
 
     .log-location {
       font-family: var(--font-mono);
       font-size: 0.8125rem;
       color: var(--accent-cyan-light);
-      margin-bottom: 0.875rem;
+      margin-bottom: 1rem;
       display: flex;
       align-items: center;
       gap: 0.375rem;
@@ -917,78 +1008,53 @@
     .log-summary {
       font-size: 0.875rem;
       color: var(--text-muted);
-      line-height: 1.55;
+      line-height: 1.6;
       margin-bottom: 1.25rem;
     }
 
-    .log-metrics {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-      padding: 0.875rem;
-      background-color: var(--bg-surface-elevated);
-      border-radius: var(--radius-md);
-      margin-bottom: 1.25rem;
+    /* Embedded Telemetry Canvas Chart Preview */
+    .telemetry-chart-container {
+      width: 100%;
+      height: 80px;
+      background-color: var(--bg-base);
       border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.25rem;
+      position: relative;
     }
 
-    .metric-box {
-      display: flex;
-      flex-direction: column;
+    .telemetry-chart-container canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    .metric-label {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      color: var(--text-subtle);
-      text-transform: uppercase;
-    }
-
-    .metric-val {
-      font-family: var(--font-mono);
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .log-link {
-      color: var(--accent-cyan-light);
-      font-size: 0.875rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.375rem;
-      transition: var(--transition);
+    .log-action-btn {
       background: none;
       border: none;
+      color: var(--accent-cyan-light);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
       cursor: pointer;
-    }
-
-    .log-link:hover {
-      color: #ffffff;
-      transform: translateX(3px);
-    }
-
-    /* Archive Action Box */
-    .archive-box {
-      margin-top: 3rem;
-      text-align: center;
-      padding: 2rem;
-      background-color: var(--bg-surface);
-      border: 1px dashed var(--border-medium);
-      border-radius: var(--radius-lg);
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.5rem;
+      transition: var(--transition);
+      text-transform: uppercase;
+      padding: 0;
+    }
+
+    .log-action-btn:hover {
+      color: #ffffff;
+      transform: translateX(4px);
     }
 
     /* ==========================================================================
-       7. LIVE GPS / MAP SECTION
+       8. LIVE GPS & RADAR CANVAS CONSOLE
        ========================================================================== */
     .map-section {
-      padding: 5rem 0;
+      padding: 5.5rem 0;
       background-color: var(--bg-base);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -999,10 +1065,11 @@
       border: 1px solid var(--border-medium);
       border-radius: var(--radius-lg);
       overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
     }
 
     .map-toolbar {
-      padding: 0.875rem 1.25rem;
+      padding: 1rem 1.5rem;
       background-color: var(--bg-surface-elevated);
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
@@ -1015,69 +1082,70 @@
     .map-title {
       font-family: var(--font-mono);
       font-size: 0.8125rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-weight: 800;
+      color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 0.625rem;
-      letter-spacing: 0.05em;
+      gap: 0.75rem;
     }
 
-    .map-controls {
+    .map-layer-selector {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      gap: 0.375rem;
     }
 
-    .map-chip {
+    .layer-btn {
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      padding: 0.25rem 0.625rem;
+      font-weight: 700;
+      padding: 0.375rem 0.75rem;
       border-radius: var(--radius-sm);
       background-color: var(--bg-base);
       border: 1px solid var(--border-subtle);
       color: var(--text-subtle);
       cursor: pointer;
       transition: var(--transition);
+      text-transform: uppercase;
     }
 
-    .map-chip.active {
+    .layer-btn.active {
       border-color: var(--accent-cyan-light);
       color: var(--accent-cyan-light);
-      background-color: rgba(2, 132, 199, 0.1);
+      background-color: rgba(56, 189, 248, 0.12);
     }
 
     .map-viewport {
       position: relative;
       width: 100%;
-      height: 480px;
-      background-color: #06090e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      height: 520px;
+      background-color: #030508;
       overflow: hidden;
     }
 
-    /* Radar Map Background Simulation */
-    .map-grid-bg {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.05) 0%, transparent 70%),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 30px 30px, 30px 30px;
+    #main-radar-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    .map-empty-state {
-      position: relative;
-      z-index: 2;
-      max-width: 480px;
+    .map-empty-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(6, 9, 14, 0.75);
+      backdrop-filter: blur(6px);
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .map-empty-card {
+      max-width: 520px;
       text-align: center;
       padding: 2.5rem;
-      background-color: rgba(17, 23, 32, 0.85);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background-color: var(--bg-surface);
       border: 1px solid var(--border-medium);
       border-radius: var(--radius-lg);
       display: flex;
@@ -1086,7 +1154,7 @@
       gap: 1.25rem;
     }
 
-    .radar-icon-ring {
+    .map-empty-icon {
       width: 64px;
       height: 64px;
       border-radius: 50%;
@@ -1095,24 +1163,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-subtle);
-      position: relative;
-    }
-
-    .map-empty-heading {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .map-empty-desc {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      line-height: 1.55;
+      color: var(--accent-cyan-light);
     }
 
     .map-footer-bar {
-      padding: 0.75rem 1.25rem;
+      padding: 0.875rem 1.5rem;
       background-color: var(--bg-surface-elevated);
       border-top: 1px solid var(--border-subtle);
       display: flex;
@@ -1121,46 +1176,15 @@
       font-family: var(--font-mono);
       font-size: 0.75rem;
       color: var(--text-subtle);
-    }
-
-    /* Active Map View (Simulated) */
-    .map-active-view {
-      display: none;
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      background: radial-gradient(circle at 60% 40%, rgba(16, 185, 129, 0.15), transparent 45%),
-                  radial-gradient(circle at 58% 38%, rgba(245, 158, 11, 0.25), transparent 30%),
-                  radial-gradient(circle at 55% 35%, rgba(239, 68, 68, 0.35), transparent 15%);
-    }
-
-    .map-active-view.is-active {
-      display: block;
-    }
-
-    .chaser-pin {
-      position: absolute;
-      top: 40%;
-      left: 52%;
-      transform: translate(-50%, -50%);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background-color: rgba(10, 14, 20, 0.9);
-      border: 1px solid var(--accent-cyan-light);
-      padding: 0.375rem 0.625rem;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-main);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
 
     /* ==========================================================================
-       8. MISSION & VALUES SECTION
+       9. MISSION & VALUES
        ========================================================================== */
     .values-section {
-      padding: 5rem 0;
+      padding: 5.5rem 0;
       background-color: var(--bg-base);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -1173,52 +1197,41 @@
     }
 
     @media (max-width: 992px) {
-      .values-grid {
-        grid-template-columns: 1fr;
-      }
+      .values-grid { grid-template-columns: 1fr; }
     }
 
     .value-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
+      padding: 2.25rem;
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      transition: var(--transition);
-    }
-
-    .value-card:hover {
-      border-color: var(--border-medium);
-      background-color: var(--bg-surface-elevated);
     }
 
     .value-num {
       font-family: var(--font-mono);
       font-size: 0.8125rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--accent-cyan-light);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
     }
 
     .value-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-size: 1.375rem;
+      font-weight: 800;
+      color: var(--text-primary);
     }
 
     .value-desc {
       font-size: 0.9375rem;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     /* ==========================================================================
-       9. CONTACT & MEDIA SECTION
+       10. CONTACT & FORM
        ========================================================================== */
     .contact-section {
-      padding: 5rem 0;
+      padding: 5.5rem 0;
       background-color: var(--bg-base);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -1226,7 +1239,7 @@
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+      gap: 3.5rem;
       margin-top: 2.5rem;
     }
 
@@ -1240,65 +1253,58 @@
     .contact-info {
       display: flex;
       flex-direction: column;
-      gap: 1.75rem;
+      gap: 2rem;
     }
 
     .disclaimer-card {
-      background-color: rgba(245, 158, 11, 0.06);
-      border: 1px solid rgba(245, 158, 11, 0.25);
+      background-color: rgba(245, 158, 11, 0.05);
+      border: 1px solid rgba(245, 158, 11, 0.3);
       border-radius: var(--radius-md);
-      padding: 1.25rem;
+      padding: 1.5rem;
     }
 
     .disclaimer-title {
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--status-warning);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.625rem;
       display: flex;
       align-items: center;
-      gap: 0.375rem;
+      gap: 0.5rem;
     }
 
     .disclaimer-text {
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       color: var(--text-muted);
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     .contact-direct-item {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.375rem;
     }
 
     .contact-direct-label {
       font-family: var(--font-mono);
       font-size: 0.75rem;
+      font-weight: 700;
       color: var(--text-subtle);
       text-transform: uppercase;
     }
 
-    .contact-direct-value {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text-main);
+    .contact-direct-val {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-primary);
       text-decoration: none;
     }
 
-    .contact-direct-value:hover {
-      color: var(--accent-cyan-light);
-    }
-
-    /* Form Styles */
     .contact-form-container {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-medium);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
+      padding: 2.25rem;
     }
 
     .contact-form {
@@ -1316,10 +1322,10 @@
     .form-label {
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-subtle);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
     }
 
     .form-input,
@@ -1328,9 +1334,9 @@
       width: 100%;
       background-color: var(--bg-base);
       border: 1px solid var(--border-medium);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       padding: 0.75rem 1rem;
-      color: var(--text-main);
+      color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 0.9375rem;
       transition: var(--transition);
@@ -1340,12 +1346,12 @@
     .form-select:focus,
     .form-textarea:focus {
       outline: none;
-      border-color: var(--accent-blue);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+      border-color: var(--accent-cyan-light);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
 
     .form-textarea {
-      min-height: 120px;
+      min-height: 130px;
       resize: vertical;
     }
 
@@ -1354,7 +1360,7 @@
       padding: 1rem;
       background-color: rgba(16, 185, 129, 0.1);
       border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       color: #6ee7b7;
       font-size: 0.875rem;
       font-family: var(--font-mono);
@@ -1362,13 +1368,13 @@
     }
 
     /* ==========================================================================
-       10. FOOTER
+       11. FOOTER
        ========================================================================== */
     .footer {
-      padding: 3.5rem 0 2.5rem 0;
-      background-color: #070a0e;
+      padding: 4rem 0 2.5rem 0;
+      background-color: #030508;
       color: var(--text-subtle);
-      font-size: 0.875rem;
+      border-top: 1px solid var(--border-subtle);
     }
 
     .footer-top {
@@ -1376,47 +1382,48 @@
       align-items: flex-start;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 2rem;
-      padding-bottom: 2.5rem;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .footer-brand {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      max-width: 360px;
+      gap: 0.875rem;
+      max-width: 380px;
     }
 
     .footer-links-group {
       display: flex;
-      gap: 3rem;
+      gap: 4rem;
       flex-wrap: wrap;
     }
 
     .footer-col {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.875rem;
     }
 
     .footer-col-title {
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-weight: 800;
+      color: var(--text-primary);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
     }
 
     .footer-link {
       color: var(--text-subtle);
       text-decoration: none;
+      font-size: 0.875rem;
       transition: var(--transition);
     }
 
     .footer-link:hover {
-      color: var(--text-main);
+      color: var(--accent-cyan-light);
     }
 
     .footer-bottom {
@@ -1431,32 +1438,27 @@
       color: var(--text-dim);
     }
 
-    /* Modal Component */
+    /* Modal Overlay */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background-color: rgba(5, 8, 12, 0.85);
-      backdrop-filter: blur(8px);
+      background-color: rgba(3, 5, 8, 0.88);
+      backdrop-filter: blur(10px);
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
     }
 
-    .modal-overlay.is-open {
-      display: flex;
-    }
+    .modal-overlay.is-open { display: flex; }
 
     .modal-box {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-medium);
-      border-radius: var(--radius-lg);
-      max-width: 640px;
+      max-width: 680px;
       width: 100%;
-      max-height: 85vh;
+      max-height: 88vh;
       overflow-y: auto;
-      padding: 2rem;
+      padding: 2.25rem;
       position: relative;
     }
 
@@ -1467,54 +1469,90 @@
       background: none;
       border: none;
       color: var(--text-subtle);
-      font-size: 1.5rem;
+      font-size: 1.75rem;
       cursor: pointer;
       line-height: 1;
     }
 
-    .modal-close:hover {
-      color: var(--text-main);
-    }
+    .modal-close:hover { color: var(--text-primary); }
   </style>
 </head>
 <body>
+
+  <!-- ==========================================================================
+       OPERATIONAL TICKER BAR
+       ========================================================================== -->
+  <div class="ticker-bar">
+    <div class="ticker-inner">
+      <div class="ticker-item">
+        <span>NWS WATCH STATUS:</span>
+        <span class="ticker-val">TORNADO WATCH #442 ACTIVE</span>
+      </div>
+      <div class="ticker-item">
+        <span>MESOANALYSIS:</span>
+        <span class="ticker-val">MUCAPE 3850 J/KG · 0-3KM SRH 410 M²/S² · STP 4.6</span>
+      </div>
+      <div class="ticker-item">
+        <span>HAWK-1 POSITION:</span>
+        <span class="ticker-val">38.3512° N, 89.4103° W (STAGED)</span>
+      </div>
+      <div class="ticker-item">
+        <span>RADAR RELAY:</span>
+        <span class="ticker-val">KLSX LEVEL-II DUAL-POL NOMINAL</span>
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="ticker-item">
+        <span>NWS WATCH STATUS:</span>
+        <span class="ticker-val">TORNADO WATCH #442 ACTIVE</span>
+      </div>
+      <div class="ticker-item">
+        <span>MESOANALYSIS:</span>
+        <span class="ticker-val">MUCAPE 3850 J/KG · 0-3KM SRH 410 M²/S² · STP 4.6</span>
+      </div>
+      <div class="ticker-item">
+        <span>HAWK-1 POSITION:</span>
+        <span class="ticker-val">38.3512° N, 89.4103° W (STAGED)</span>
+      </div>
+      <div class="ticker-item">
+        <span>RADAR RELAY:</span>
+        <span class="ticker-val">KLSX LEVEL-II DUAL-POL NOMINAL</span>
+      </div>
+    </div>
+  </div>
 
   <!-- ==========================================================================
        HEADER & NAVIGATION
        ========================================================================== -->
   <header class="header">
     <div class="container header-nav">
-      <a href="#hero" class="brand-logo" aria-label="Storm Hawks Homepage">
+      <a href="#hero" class="brand-logo" aria-label="Storm Hawks Command Homepage">
         <div class="logo-mark">
-          <!-- Hawk Vector Icon -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
           </svg>
         </div>
         <div class="brand-text-wrap">
           <span class="brand-title">STORM HAWKS</span>
-          <span class="brand-sub">SEVERE WEATHER INTERCEPT</span>
+          <span class="brand-sub">NWS SPOTTER ID #ST-4402</span>
         </div>
       </a>
 
       <ul class="nav-links" id="nav-menu">
-        <li><a href="#live-status" class="nav-link">Live</a></li>
-        <li><a href="#team" class="nav-link">Team</a></li>
+        <li><a href="#live-status" class="nav-link">Live Console</a></li>
+        <li><a href="#team" class="nav-link">Hawk Squad</a></li>
         <li><a href="#chase-log" class="nav-link">Chase Log</a></li>
-        <li><a href="#map" class="nav-link">Map</a></li>
+        <li><a href="#map" class="nav-link">Radar Map</a></li>
         <li><a href="#values" class="nav-link">Mission</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
 
       <div class="header-actions">
-        <!-- Dynamic Status Indicator -->
         <div class="status-pill" id="header-status-pill">
           <span class="status-dot dot-offline" id="header-dot"></span>
           <span id="header-status-text">OFFLINE</span>
         </div>
 
-        <!-- Interactive Live Simulation Toggle for Evaluators -->
-        <button class="toggle-demo-btn" id="live-toggle-btn" title="Toggle Live Operational State for testing">
+        <button class="toggle-demo-btn" id="live-toggle-btn">
           ⚡ Toggle Live State
         </button>
 
@@ -1534,52 +1572,53 @@
          HERO SECTION
          ========================================================================== -->
     <section class="hero" id="hero">
-      <div class="container hero-container">
-        <div class="hero-badge-wrap">
-          <div class="hero-badge" id="hero-badge">
-            <span class="status-dot dot-offline" id="hero-dot"></span>
-            <span id="hero-badge-text">NO LIVESTREAM CURRENTLY</span>
+      <div class="hero-grid-overlay"></div>
+      <div class="container hero-content">
+        <div>
+          <div class="hero-badge-wrap">
+            <div class="hero-badge" id="hero-badge">
+              <span class="status-dot dot-offline" id="hero-dot"></span>
+              <span id="hero-badge-text">NO LIVESTREAM CURRENTLY</span>
+            </div>
+          </div>
+
+          <h1 class="hero-title">
+            We drive toward the storm so the data gets out first.
+          </h1>
+
+          <p class="hero-lead">
+            Storm Hawks is a full-time severe weather intercept and atmospheric research team.
+            We deploy directly into convective storm cores to broadcast live ultra-high-definition feeds,
+            relay rapid spotter telemetry to NWS desks, and capture surface pressure profiles.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#live-status" class="btn btn-primary" id="hero-primary-cta">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              Watch Live Stream
+            </a>
+            <a href="#chase-log" class="btn btn-secondary">
+              View Intercept Log
+            </a>
           </div>
         </div>
 
-        <h1 class="hero-title">
-          We drive toward the storm so the data gets out first.
-        </h1>
-
-        <p class="hero-lead">
-          Storm Hawks is a full-time severe weather intercept and atmospheric research team.
-          We deploy directly into high-risk convective corridors to broadcast live high-definition streams,
-          relay urgent spotter reports to the National Weather Service, and capture vital ground-truth data.
-        </p>
-
-        <div class="hero-ctas">
-          <a href="#live-status" class="btn btn-primary" id="primary-cta-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="5 3 19 12 5 21 5 3"></polygon>
-            </svg>
-            Watch Live Stream
-          </a>
-          <a href="#chase-log" class="btn btn-secondary">
-            View Intercept Log
-          </a>
-        </div>
-
-        <div class="hero-stats-bar">
-          <div class="stat-item">
-            <span class="stat-value">42</span>
-            <span class="stat-label">2024 Intercepts</span>
+        <!-- Animated Hero Radar Scope Card -->
+        <div class="hero-radar-card tactical-frame">
+          <div class="hero-radar-header">
+            <span style="color: var(--accent-cyan-light); font-weight: 700;">NEXRAD RADAR SCOPE</span>
+            <span style="color: var(--text-subtle);" id="hero-scope-coords">38.35° N, 89.41° W</span>
           </div>
-          <div class="stat-item">
-            <span class="stat-value">100%</span>
-            <span class="stat-label">NWS Verified Reports</span>
+
+          <div class="hero-radar-canvas-container">
+            <canvas id="hero-radar-canvas" width="320" height="320"></canvas>
           </div>
-          <div class="stat-item">
-            <span class="stat-value">&lt; 2.5s</span>
-            <span class="stat-label">Radar Stream Latency</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-value">140 MPH</span>
-            <span class="stat-label">Peak Wind Probe Data</span>
+
+          <div style="display: flex; justify-content: space-between; margin-top: 0.875rem; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--text-subtle);">
+            <span>REFLECTIVITY: 65 dBZ (HOOK ECHO)</span>
+            <span>VELOCITY: +84 / -72 KTS</span>
           </div>
         </div>
       </div>
@@ -1590,15 +1629,15 @@
          ========================================================================== -->
     <section class="status-section" id="live-status">
       <div class="container">
-        <div class="section-tag">OPERATIONAL CONSOLE</div>
+        <div class="section-tag">FIELD COMMAND</div>
         <h2 class="section-title">Situational Awareness</h2>
         <p class="section-desc">
-          Real-time field telemetry and deployment status across active chase units.
+          Real-time field telemetry and deployment metrics across active intercept vehicles.
         </p>
 
         <div class="status-grid">
-          <!-- Card 1: Stream -->
-          <div class="status-card">
+          <!-- Card 1 -->
+          <div class="status-card tactical-frame">
             <div class="status-card-header">
               <span class="status-card-title">Livestream</span>
               <span class="status-dot dot-offline" id="strip-card1-dot"></span>
@@ -1607,8 +1646,8 @@
             <div class="status-card-sub" id="strip-card1-sub">Standby mode</div>
           </div>
 
-          <!-- Card 2: Active Chasers -->
-          <div class="status-card">
+          <!-- Card 2 -->
+          <div class="status-card tactical-frame">
             <div class="status-card-header">
               <span class="status-card-title">Active Chasers</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-subtle)" stroke-width="2">
@@ -1620,67 +1659,71 @@
             <div class="status-card-sub" id="strip-card2-sub">Hawk-1 & Hawk-2 staged</div>
           </div>
 
-          <!-- Card 3: Target Region -->
-          <div class="status-card">
+          <!-- Card 3 -->
+          <div class="status-card tactical-frame">
             <div class="status-card-header">
-              <span class="status-card-title">Target Region</span>
+              <span class="status-card-title">Target Corridor</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-subtle)" stroke-width="2">
                 <circle cx="12" cy="12" r="10"></circle>
                 <line x1="2" y1="12" x2="22" y2="12"></line>
               </svg>
             </div>
             <div class="status-card-value" id="strip-card3-val">CENTRAL PLAINS</div>
-            <div class="status-card-sub" id="strip-card3-sub">Monitoring Meso-Corridor</div>
+            <div class="status-card-sub" id="strip-card3-sub">Monitoring Meso-Initiation</div>
           </div>
 
-          <!-- Card 4: Last Report -->
-          <div class="status-card">
+          <!-- Card 4 -->
+          <div class="status-card tactical-frame">
             <div class="status-card-header">
-              <span class="status-card-title">Last NWS Report</span>
+              <span class="status-card-title">Last NWS Relay</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-subtle)" stroke-width="2">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
             </div>
             <div class="status-card-value" id="strip-card4-val">14m AGO</div>
-            <div class="status-card-sub" id="strip-card4-sub">Routine Mesoscale Analysis</div>
+            <div class="status-card-sub" id="strip-card4-sub">Routine Mesoanalysis</div>
           </div>
         </div>
 
-        <!-- Video Stream Player Wrapper -->
+        <!-- Video Stream Player Viewport -->
         <div class="stream-preview-wrapper">
           <div class="stream-header">
             <div class="stream-title-text">
               <span class="status-dot dot-offline" id="stream-header-dot"></span>
-              <span id="stream-header-title">FEED 01: HAWK-1 PRIMARY CAMERA ARRAY</span>
+              <span id="stream-header-title">PRIMARY FEED // HAWK-1 OPTICAL ARRAY</span>
             </div>
-            <div class="font-mono" style="font-size: 0.75rem; color: var(--text-subtle);" id="stream-quality">1080p60 · LATENCY: 1.8s</div>
+            <div class="font-mono" style="font-size: 0.75rem; color: var(--text-subtle);">1080P60 · ULTRA-LOW LATENCY</div>
           </div>
 
           <div class="stream-viewport">
             <!-- Offline View -->
             <div class="stream-offline-box" id="stream-offline-view">
               <div class="stream-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M23 7l-7 5 7 5V7z"></path>
                   <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
                   <line x1="1" y1="1" x2="23" y2="23"></line>
                 </svg>
               </div>
-              <h3 class="stream-offline-heading">Livestream Currently Offline</h3>
+              <h3 class="stream-offline-heading">Livestream Standby Mode</h3>
               <p class="stream-offline-text">
-                No field units are actively broadcasting at this moment. During severe weather setups,
-                high-definition multi-camera streams automatically activate here.
+                No active storm intercept broadcast is currently running. During severe convective warnings,
+                high-frame-rate multi-angle video feeds initialize here automatically.
               </p>
             </div>
 
-            <!-- Simulated Active Live View -->
+            <!-- Live Broadcast HUD View -->
             <div class="stream-live-video" id="stream-live-view">
-              <div style="font-family: var(--font-mono); color: #4ade80; font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">
-                🔴 LIVE FIELD FEED · HAWK-1 INTERCEPT
-              </div>
-              <div style="font-family: var(--font-mono); color: var(--text-muted); font-size: 0.875rem;">
-                TARGET: MESOCYCLONE WALL CLOUD · POSITION: 38.35° N, 89.41° W
+              <div class="hud-overlay">
+                <div class="hud-top">
+                  <span>🔴 LIVE BROADCAST · HAWK-1 INTERCEPT</span>
+                  <span>TIME: <span id="hud-timer">00:14:32</span></span>
+                </div>
+                <div class="hud-bottom">
+                  <span>POSITION: 38.3512° N, 89.4103° W</span>
+                  <span>WIND GUST: 114.2 MPH</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1689,296 +1732,302 @@
     </section>
 
     <!-- ==========================================================================
-         THE TEAM ("HAWK SQUAD")
+         HAWK SQUAD CREW ROSTER
          ========================================================================== -->
     <section class="team-section" id="team">
       <div class="container">
-        <div class="section-tag">PERSONNEL</div>
+        <div class="section-tag">TACTICAL CREW</div>
         <h2 class="section-title">Hawk Squad</h2>
         <p class="section-desc">
-          A full-time crew of atmospheric researchers, field meteorologists, liaison officers, and operational technicians.
+          A dedicated crew of meteorologists, atmospheric telemetry specialists, NWS liaisons, and high-wind intercept operators.
         </p>
 
-        <!-- Leadership Grid -->
-        <div class="team-category-title">Leadership & Tactical Operations</div>
+        <!-- Leadership -->
+        <div class="team-category-title">
+          <span>Leadership & Command</span>
+          <span style="color: var(--text-subtle); font-weight: 500;">03 OFFICERS</span>
+        </div>
         <div class="team-grid">
           <!-- Seriah -->
-          <div class="member-card">
-            <div class="member-header">
-              <div class="member-avatar">S</div>
-              <span class="member-role-badge">Director</span>
+          <div class="member-card tactical-frame">
+            <div>
+              <div class="member-top">
+                <div class="member-avatar">S</div>
+                <span class="member-callsign">CALLSIGN // HAWK-LEAD</span>
+              </div>
+              <h3 class="member-name">Seriah</h3>
+              <div class="member-role">Founder & Field Operations Director</div>
+              <p class="member-bio">
+                Over a decade of tornadic intercept experience. Oversees field logistics, tactical vehicle routing, and direct surface probe deployment during high-risk setups.
+              </p>
             </div>
-            <h3 class="member-name">Seriah</h3>
-            <div class="member-title">Founder & Field Operations Director</div>
-            <p class="member-bio">
-              Directs overall team logistics and tactical vehicle positioning during high-risk severe weather events.
-              Brings extensive experience in convective storm intercept and surface probe placement.
-            </p>
+            <div class="member-equip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v8M8 12h8"></path></svg>
+              <span>HAWK-1 COMMAND VEHICLE · HARDENED PROBES</span>
+            </div>
           </div>
 
           <!-- Ethan -->
-          <div class="member-card">
-            <div class="member-header">
-              <div class="member-avatar">E</div>
-              <span class="member-role-badge">Lead Forecaster</span>
+          <div class="member-card tactical-frame">
+            <div>
+              <div class="member-top">
+                <div class="member-avatar">E</div>
+                <span class="member-callsign">CALLSIGN // MET-1</span>
+              </div>
+              <h3 class="member-name">Ethan</h3>
+              <div class="member-role">Lead Meteorologist & Tactical Forecaster</div>
+              <p class="member-bio">
+                Specializes in high-resolution mesoscale analysis, atmospheric sounding analysis, and Doppler velocity scans to pinpoint tornadic initiation corridors.
+              </p>
             </div>
-            <h3 class="member-name">Ethan</h3>
-            <div class="member-title">Lead Meteorologist & Tactical Forecaster</div>
-            <p class="member-bio">
-              Specializes in mesoanalysis, atmospheric soundings, and real-time Doppler radar velocity interpretation to identify storm initiation corridors and optimize field routes.
-            </p>
+            <div class="member-equip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+              <span>GRLEVEL3 DUAL-POL · MESO-SUITE</span>
+            </div>
           </div>
 
           <!-- Bethany Ouimette -->
-          <div class="member-card">
-            <div class="member-header">
-              <div class="member-avatar">BO</div>
-              <span class="member-role-badge">NWS Liaison</span>
+          <div class="member-card tactical-frame">
+            <div>
+              <div class="member-top">
+                <div class="member-avatar">BO</div>
+                <span class="member-callsign">CALLSIGN // SPOTTER-1</span>
+              </div>
+              <h3 class="member-name">Bethany Ouimette</h3>
+              <div class="member-role">NWS Liaison & Warning Coordinator</div>
+              <p class="member-bio">
+                Maintains immediate hotlines with National Weather Service warning desks, transmitting verified ground-truth tornado touchdown, rotation, and hail reports.
+              </p>
             </div>
-            <h3 class="member-name">Bethany Ouimette</h3>
-            <div class="member-title">NWS Liaison & Spotter Coordinator</div>
-            <p class="member-bio">
-              Maintains direct communication channels with National Weather Service warning desks, immediately verifying and relaying tornado touchdowns, hail measurements, and flash flood data.
-            </p>
+            <div class="member-equip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>DIRECT NWS RELAY LINK · CHIME SPOTTER</span>
+            </div>
           </div>
         </div>
 
-        <!-- Field Operations & Support Crew -->
-        <div class="team-category-title">Field Instrumentation & Technical Crew</div>
+        <!-- Technical & Intercept Crew -->
+        <div class="team-category-title">
+          <span>Field Technical & Intercept Operators</span>
+          <span style="color: var(--text-subtle); font-weight: 500;">06 OPERATORS</span>
+        </div>
         <div class="team-grid">
           <!-- John -->
-          <div class="member-card">
-            <div class="member-header">
-              <div class="member-avatar">J</div>
-              <span class="member-role-badge">Instrumentation</span>
+          <div class="member-card tactical-frame">
+            <div>
+              <div class="member-top">
+                <div class="member-avatar">J</div>
+                <span class="member-callsign">CALLSIGN // SENSOR-1</span>
+              </div>
+              <h3 class="member-name">John</h3>
+              <div class="member-role">Senior Interceptor & Sensor Specialist</div>
+              <p class="member-bio">
+                Deploys high-frequency surface anemometer arrays and barometric pressure loggers directly into extreme inflow and tornado core boundaries.
+              </p>
             </div>
-            <h3 class="member-name">John</h3>
-            <div class="member-title">Senior Field Interceptor & Sensor Specialist</div>
-            <p class="member-bio">
-              Manages field instrumentation deployment, hardened anemometer arrays, and rapid-response surface barometric sensor stations in intense wind fields.
-            </p>
+            <div class="member-equip">
+              <span>ATMOSPHERIC SURFACE PROBES</span>
+            </div>
           </div>
 
           <!-- Josh -->
-          <div class="member-card">
-            <div class="member-header">
-              <div class="member-avatar">J</div>
-              <span class="member-role-badge">Media Lead</span>
+          <div class="member-card tactical-frame">
+            <div>
+              <div class="member-top">
+                <div class="member-avatar">J</div>
+                <span class="member-callsign">CALLSIGN // BROADCAST</span>
+              </div>
+              <h3 class="member-name">Josh</h3>
+              <div class="member-role">Media Operations & Live Broadcast Lead</div>
+              <p class="member-bio">
+                Manages multi-camera video transmission arrays, dynamic optical stabilization, and low-latency field streaming under heavy precipitation.
+              </p>
             </div>
-            <h3 class="member-name">Josh</h3>
-            <div class="member-title">Media Operations & Broadcast Lead</div>
-            <p class="member-bio">
-              Oversees mobile high-definition camera arrays, optical stabilization rigs, and low-latency field video transmission during severe convective intercept runs.
-            </p>
+            <div class="member-equip">
+              <span>STARLINK SATELLITE · 4K CAMERA RIGS</span>
+            </div>
           </div>
 
           <!-- Zandar -->
-          <div class="member-card">
-            <div class="member-header">
-              <div class="member-avatar">Z</div>
-              <span class="member-role-badge">Systems</span>
+          <div class="member-card tactical-frame">
+            <div>
+              <div class="member-top">
+                <div class="member-avatar">Z</div>
+                <span class="member-callsign">CALLSIGN // SYSTEMS</span>
+              </div>
+              <h3 class="member-name">Zandar</h3>
+              <div class="member-role">Telemetry & Systems Engineer</div>
+              <p class="member-bio">
+                Engineers real-time GPS vehicle tracking software, custom radar overlay engines, and field telemetry servers.
+              </p>
             </div>
-            <h3 class="member-name">Zandar</h3>
-            <div class="member-title">Telemetry & Systems Engineer</div>
-            <p class="member-bio">
-              Engineers the live GPS tracking infrastructure, custom radar integration software, and field server reliability for public distribution networks.
-            </p>
+            <div class="member-equip">
+              <span>GPS PIPELINE · TELEMETRY SERVERS</span>
+            </div>
           </div>
 
           <!-- Marshall Arends -->
-          <div class="member-card">
-            <div class="member-header">
-              <div class="member-avatar">MA</div>
-              <span class="member-role-badge">Navigation</span>
+          <div class="member-card tactical-frame">
+            <div>
+              <div class="member-top">
+                <div class="member-avatar">MA</div>
+                <span class="member-callsign">CALLSIGN // NAV-1</span>
+              </div>
+              <h3 class="member-name">Marshall Arends</h3>
+              <div class="member-role">Intercept Pilot & Tactical Navigation</div>
+              <p class="member-bio">
+                Specializes in vehicle positioning, road network navigation, and contingency escape route planning under zero-visibility core punches.
+              </p>
             </div>
-            <h3 class="member-name">Marshall Arends</h3>
-            <div class="member-title">Field Interceptor & Navigation Specialist</div>
-            <p class="member-bio">
-              Manages vehicle route optimization, road network evaluation, and escape route contingency planning under low-visibility core-punch conditions.
-            </p>
+            <div class="member-equip">
+              <span>TACTICAL ROUTING SUITE · HAWK-2 PILOT</span>
+            </div>
           </div>
 
           <!-- Sabastian -->
-          <div class="member-card">
-            <div class="member-header">
-              <div class="member-avatar">S</div>
-              <span class="member-role-badge">Safety</span>
+          <div class="member-card tactical-frame">
+            <div>
+              <div class="member-top">
+                <div class="member-avatar">S</div>
+                <span class="member-callsign">CALLSIGN // SAFETY</span>
+              </div>
+              <h3 class="member-name">Sabastian</h3>
+              <div class="member-role">Field Operations & Safety Officer</div>
+              <p class="member-bio">
+                Maintains strict hazard safety protocols, vehicle physical readiness, and emergency escape procedure compliance during high-risk chases.
+              </p>
             </div>
-            <h3 class="member-name">Sabastian</h3>
-            <div class="member-title">Field Operations & Safety Officer</div>
-            <p class="member-bio">
-              Monitors vehicle mechanics, tactical hazard mitigation, and crew safety protocols to ensure zero-compromise operations during intense tornadic events.
-            </p>
+            <div class="member-equip">
+              <span>EMERGENCY SAFETY & MEDICAL RIG</span>
+            </div>
           </div>
 
           <!-- Skylar Spencer -->
-          <div class="member-card">
-            <div class="member-header">
-              <div class="member-avatar">SS</div>
-              <span class="member-role-badge">Archivist</span>
+          <div class="member-card tactical-frame">
+            <div>
+              <div class="member-top">
+                <div class="member-avatar">SS</div>
+                <span class="member-callsign">CALLSIGN // ARCHIVE</span>
+              </div>
+              <h3 class="member-name">Skylar Spencer</h3>
+              <div class="member-role">Media Specialist & Archival Researcher</div>
+              <p class="member-bio">
+                Catalogs high-frame-rate storm imagery, photogrammetry data, and storm damage telemetry records for scientific verification archives.
+              </p>
             </div>
-            <h3 class="member-name">Skylar Spencer</h3>
-            <div class="member-title">Media Specialist & Archival Researcher</div>
-            <p class="member-bio">
-              Catalogs high-speed storm photography, photogrammetry archives, and post-event storm damage telemetry records for research documentation.
-            </p>
+            <div class="member-equip">
+              <span>PHOTOGRAMMETRY & DAMAGE ARCHIVES</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================================
-         CHASE LOG SECTION
+         CHASE LOG SECTION WITH TELEMETRY GRAPHS
          ========================================================================== -->
     <section class="chase-log-section" id="chase-log">
       <div class="container">
-        <div class="section-tag">FIELD REPORTS</div>
+        <div class="section-tag">FIELD RECORDS</div>
         <h2 class="section-title">Intercept Chase Log</h2>
         <p class="section-desc">
-          Recent severe weather intercepts featuring ground probe telemetry, mesoscale observations, and NWS spotter relays.
+          Documented severe weather intercepts featuring probe telemetry traces, radar velocity scans, and spotter logs.
         </p>
 
         <div class="chase-grid">
           <!-- Card 1: Illinois EF-2 -->
-          <div class="log-card">
+          <div class="log-card tactical-frame">
             <div>
               <div class="log-header">
-                <span class="log-type-badge badge-ef2">EF-2 Tornado</span>
+                <span class="log-badge badge-ef2">EF-2 Tornado</span>
                 <span class="log-date">JUL 27, 2024</span>
               </div>
               <h3 class="log-title">Illinois EF-2 Tornado Intercept</h3>
               <div class="log-location">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                 Washington County, IL
               </div>
               <p class="log-summary">
-                Direct mesocyclone intercept near Oakdale. Hardened probe array captured peak wind gusts of 130–140 mph along with a 14mb barometric pressure drop across a 400-yard tornado track.
+                Direct mesocyclone core intercept near Oakdale. Probe array captured 130–140 mph peak wind gusts and a 14.2 mb pressure drop.
               </p>
 
-              <div class="log-metrics">
-                <div class="metric-box">
-                  <span class="metric-label">PEAK WINDS</span>
-                  <span class="metric-val">130–140 MPH</span>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-label">PRESSURE DROP</span>
-                  <span class="metric-val">-14.2 MB</span>
-                </div>
+              <!-- Canvas Pressure Drop Graph -->
+              <div class="telemetry-chart-container">
+                <canvas id="chart-ef2" width="300" height="80"></canvas>
               </div>
             </div>
 
-            <button onclick="openModal('il-ef2')" class="log-link">
-              Read the log
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
+            <button onclick="openModal('il-ef2')" class="log-action-btn">
+              Read Full Log & Telemetry &rarr;
             </button>
           </div>
 
-          <!-- Card 2: Funnel Cloud SC -->
-          <div class="log-card">
+          <!-- Card 2: Charleston Funnel -->
+          <div class="log-card tactical-frame">
             <div>
               <div class="log-header">
-                <span class="log-type-badge badge-funnel">Funnel Cloud</span>
+                <span class="log-badge badge-funnel">Funnel Cloud</span>
                 <span class="log-date">JUL 26, 2024</span>
               </div>
               <h3 class="log-title">Charleston Funnel Cloud</h3>
               <div class="log-location">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                 Charleston, SC
               </div>
               <p class="log-summary">
-                Tactical monitoring of a sea-breeze convergence zone. Captured high-frame-rate optical imagery of rapid low-level rotation prior to dissipation over coastal waters.
+                Coastal sea-breeze convergence funnel intercept. Captured high-speed optical rotation footage before dissipation over water.
               </p>
 
-              <div class="log-metrics">
-                <div class="metric-box">
-                  <span class="metric-label">ROTATION VELOCITY</span>
-                  <span class="metric-val">58 KTS (RADAR)</span>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-label">DURATION</span>
-                  <span class="metric-val">8 MINUTES</span>
-                </div>
+              <!-- Canvas Rotation Graph -->
+              <div class="telemetry-chart-container">
+                <canvas id="chart-sc" width="300" height="80"></canvas>
               </div>
             </div>
 
-            <button onclick="openModal('sc-funnel')" class="log-link">
-              Read the log
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
+            <button onclick="openModal('sc-funnel')" class="log-action-btn">
+              Read Full Log & Telemetry &rarr;
             </button>
           </div>
 
-          <!-- Card 3: Tropical Storm FL -->
-          <div class="log-card">
+          <!-- Card 3: Navarre Tropical -->
+          <div class="log-card tactical-frame">
             <div>
               <div class="log-header">
-                <span class="log-type-badge badge-tropical">Tropical Storm</span>
+                <span class="log-badge badge-tropical">Tropical Storm</span>
                 <span class="log-date">JUL 19, 2024</span>
               </div>
               <h3 class="log-title">Tropical Wind Analysis</h3>
               <div class="log-location">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                 Navarre, FL
               </div>
               <p class="log-summary">
-                Landfall stationary wind station deployment. Captured continuous high-frequency wind field data and surface pressure profiles during outer band rainband passages.
+                Landfall wind station deployment. Logged sustained gale-force winds of 48 mph with peak gusts to 68 mph during rainband core pass.
               </p>
 
-              <div class="log-metrics">
-                <div class="metric-box">
-                  <span class="metric-label">SUSTAINED WINDS</span>
-                  <span class="metric-val">48 MPH</span>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-label">MAX PEAK GUST</span>
-                  <span class="metric-val">68 MPH</span>
-                </div>
+              <!-- Canvas Wind Speed Graph -->
+              <div class="telemetry-chart-container">
+                <canvas id="chart-fl" width="300" height="80"></canvas>
               </div>
             </div>
 
-            <button onclick="openModal('fl-tropical')" class="log-link">
-              Read the log
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
+            <button onclick="openModal('fl-tropical')" class="log-action-btn">
+              Read Full Log & Telemetry &rarr;
             </button>
           </div>
-        </div>
-
-        <div class="archive-box">
-          <div style="font-weight: 700; color: var(--text-main);">Looking for historical intercept archives?</div>
-          <div style="font-size: 0.875rem; color: var(--text-subtle);">Access complete 2021–2024 raw telemetry logs, radar files, and high-res video archives.</div>
-          <a href="#contact" class="btn btn-outline btn-sm" style="margin-top: 0.5rem;">
-            Request Historical Data Access &rarr;
-          </a>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================================
-         LIVE GPS / MAP SECTION
+         LIVE GPS & RADAR CANVAS MAP CONSOLE
          ========================================================================== -->
     <section class="map-section" id="map">
       <div class="container">
         <div class="section-tag">GEOSPATIAL CONSOLE</div>
         <h2 class="section-title">Live Tracking & Radar Overlay</h2>
         <p class="section-desc">
-          Real-time position of Storm Hawks chase vehicles integrated with NEXRAD Doppler radar scans.
+          Interactive radar feed rendering NEXRAD Level-II Doppler reflectivity and live vehicle telemetry tracks.
         </p>
 
         <div class="map-console">
@@ -1988,69 +2037,63 @@
               <span id="map-header-status">MAP CONSOLE: STANDBY</span>
             </div>
 
-            <div class="map-controls">
-              <span class="map-chip active" id="chip-radar">Composite Radar</span>
-              <span class="map-chip" id="chip-velocity">Velocity (SRV)</span>
-              <span class="map-chip" id="chip-base">Base Map</span>
+            <div class="map-layer-selector">
+              <button class="layer-btn active" id="layer-reflectivity">Reflectivity (dBZ)</button>
+              <button class="layer-btn" id="layer-velocity">Velocity (SRV)</button>
+              <button class="layer-btn" id="layer-satellite">Satellite IR</button>
             </div>
           </div>
 
           <div class="map-viewport">
-            <div class="map-grid-bg"></div>
+            <canvas id="main-radar-canvas" width="1200" height="520"></canvas>
 
-            <!-- Offline Empty State -->
-            <div class="map-empty-state" id="map-offline-state">
-              <div class="radar-icon-ring">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="M12 2a10 10 0 0 1 10 10"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-              </div>
+            <!-- Offline Overlay -->
+            <div class="map-empty-overlay" id="map-offline-overlay">
+              <div class="map-empty-card">
+                <div class="map-empty-icon">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a10 10 0 0 1 10 10"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </div>
 
-              <div>
-                <h3 class="map-empty-heading">No Chasers Currently Live</h3>
-                <p class="map-empty-desc">
-                  When deployed into active severe weather corridors, live high-frequency GPS tracking for <strong>Hawk-1</strong> and <strong>Hawk-2</strong> renders here automatically with radar overlays.
-                </p>
-              </div>
+                <div>
+                  <h3 style="font-size: 1.375rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">No Chasers Currently Live</h3>
+                  <p style="font-size: 0.9375rem; color: var(--text-muted); line-height: 1.6;">
+                    When deployed into active warning corridors, live high-frequency telemetry for <strong>Hawk-1</strong> and <strong>Hawk-2</strong> renders here automatically over NEXRAD radar sweeps.
+                  </p>
+                </div>
 
-              <div class="status-pill font-mono" style="font-size: 0.75rem;">
-                NEXT POTENTIAL DEPLOYMENT: STANDBY
-              </div>
-            </div>
-
-            <!-- Active Simulated Map State -->
-            <div class="map-active-view" id="map-live-state">
-              <div class="chaser-pin">
-                <span class="status-dot dot-active"></span>
-                <span>HAWK-1 (INTERCEPTING)</span>
+                <div class="status-pill font-mono" style="font-size: 0.75rem; margin-top: 0.5rem;">
+                  SYSTEM STATUS: STANDBY MODE
+                </div>
               </div>
             </div>
           </div>
 
           <div class="map-footer-bar">
-            <span>COORDINATES: 38.3512° N, 89.4103° W</span>
-            <span>RADAR: KLSX (ST. LOUIS) LEVEL-II</span>
+            <span>STATION: KLSX (ST. LOUIS, MO)</span>
+            <span>GRID RANGE: 120 NM</span>
+            <span>UPDATE LATENCY: 2.4 SECONDS</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================================
-         VALUES / MISSION SECTION
+         MISSION & VALUES
          ========================================================================== -->
     <section class="values-section" id="values">
       <div class="container">
-        <div class="section-tag">CORE PHILOSOPHY</div>
-        <h2 class="section-title">Operating Principles</h2>
+        <div class="section-tag">OPERATING PRINCIPLES</div>
+        <h2 class="section-title">Mission Pillars</h2>
         <p class="section-desc">
-          How Storm Hawks operates in high-risk convective environments with focus on accuracy and safety.
+          How Storm Hawks maintains data precision and team safety in severe environments.
         </p>
 
         <div class="values-grid">
-          <!-- Pillar 1 -->
-          <div class="value-card">
+          <div class="value-card tactical-frame">
             <div class="value-num">PILLAR // 01</div>
             <h3 class="value-title">Data First</h3>
             <p class="value-desc">
@@ -2058,8 +2101,7 @@
             </p>
           </div>
 
-          <!-- Pillar 2 -->
-          <div class="value-card">
+          <div class="value-card tactical-frame">
             <div class="value-num">PILLAR // 02</div>
             <h3 class="value-title">Safety Over Spectacle</h3>
             <p class="value-desc">
@@ -2067,8 +2109,7 @@
             </p>
           </div>
 
-          <!-- Pillar 3 -->
-          <div class="value-card">
+          <div class="value-card tactical-frame">
             <div class="value-num">PILLAR // 03</div>
             <h3 class="value-title">Open to Everyone</h3>
             <p class="value-desc">
@@ -2080,14 +2121,14 @@
     </section>
 
     <!-- ==========================================================================
-         CONTACT / BOOK THE TEAM
+         CONTACT & MEDIA LICENSING
          ========================================================================== -->
     <section class="contact-section" id="contact">
       <div class="container">
         <div class="section-tag">COMMUNICATIONS</div>
-        <h2 class="section-title">Contact & Media Licensing</h2>
+        <h2 class="section-title">Contact & Licensing</h2>
         <p class="section-desc">
-          For media inquiries, footage licensing, speaking engagements, or submitting severe weather reports.
+          For media inquiries, broadcast footage licensing, technical presentations, or spotter updates.
         </p>
 
         <div class="contact-grid">
@@ -2099,36 +2140,27 @@
                   <line x1="12" y1="9" x2="12" y2="13"></line>
                   <line x1="12" y1="17" x2="12.01" y2="17"></line>
                 </svg>
-                Safety & Official Guidance Disclaimer
+                Safety & NWS Advisory Disclaimer
               </div>
               <p class="disclaimer-text">
-                Storm chasing is extremely dangerous and carries life-threatening risks. Storm Hawks consists of trained personnel operating dedicated equipment. Never attempt to chase severe weather. Always follow official warnings issued by the National Weather Service (NWS) and local emergency management agencies.
+                Storm chasing is inherently hazardous. Storm Hawks consists of experienced operators utilizing protective equipment. Never attempt to chase severe storms. Always rely on official National Weather Service (NWS) warnings for safety decisions.
               </p>
             </div>
 
             <div class="contact-direct-item">
-              <span class="contact-direct-label">Media & Licensing Inquiries</span>
-              <a href="mailto:media@stormhawks.net" class="contact-direct-value">media@stormhawks.net</a>
+              <span class="contact-direct-label">Media & Broadcast Desk</span>
+              <a href="mailto:media@stormhawks.net" class="contact-direct-val">media@stormhawks.net</a>
             </div>
 
             <div class="contact-direct-item">
-              <span class="contact-direct-label">Operational Headquarters</span>
-              <span class="contact-direct-value" style="font-weight: 500; font-size: 0.9375rem; color: var(--text-muted);">
-                Storm Hawks Intercept Operations<br>
-                Midwest Severe Weather Corridor, USA
-              </span>
-            </div>
-
-            <div class="contact-direct-item">
-              <span class="contact-direct-label">Emergency NWS Spotter Relay ID</span>
-              <span class="font-mono" style="color: var(--accent-cyan-light); font-weight: 600;">
+              <span class="contact-direct-label">NWS Spotter Identification</span>
+              <span class="font-mono" style="color: var(--accent-cyan-light); font-weight: 700;">
                 SPOTTER-ID #ST-4402
               </span>
             </div>
           </div>
 
-          <!-- Contact Form -->
-          <div class="contact-form-container">
+          <div class="contact-form-container tactical-frame">
             <form class="contact-form" id="contact-form" onsubmit="handleFormSubmit(event)">
               <div class="form-group">
                 <label class="form-label" for="inquiry-type">Inquiry Type</label>
@@ -2160,7 +2192,7 @@
               </button>
 
               <div class="form-success-msg" id="form-success">
-                ✓ Inquiry transmitted successfully. Operational team will respond shortly.
+                ✓ Message transmitted. Tactical command desk will respond shortly.
               </div>
             </form>
           </div>
@@ -2176,11 +2208,11 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <div style="font-weight: 800; color: var(--text-main); font-size: 1.125rem; letter-spacing: 0.05em;">
+          <div style="font-weight: 900; color: var(--text-primary); font-size: 1.25rem; letter-spacing: 0.08em;">
             STORM HAWKS
           </div>
           <p style="font-size: 0.8125rem; color: var(--text-subtle); line-height: 1.5;">
-            Full-time storm intercept team delivering live streams, atmospheric research, and ground-truth spotter data.
+            Full-time severe weather intercept & telemetry team. Operating in convective corridors across the Central Plains.
           </p>
         </div>
 
@@ -2188,7 +2220,7 @@
           <div class="footer-col">
             <span class="footer-col-title">Navigation</span>
             <a href="#hero" class="footer-link">Home</a>
-            <a href="#live-status" class="footer-link">Live Status</a>
+            <a href="#live-status" class="footer-link">Live Console</a>
             <a href="#team" class="footer-link">Hawk Squad</a>
             <a href="#chase-log" class="footer-link">Chase Log</a>
           </div>
@@ -2203,38 +2235,35 @@
           <div class="footer-col">
             <span class="footer-col-title">Network</span>
             <a href="https://stormhawks.net" target="_blank" rel="noopener" class="footer-link">stormhawks.net</a>
-            <span class="footer-link">NWS Station Relay</span>
+            <span class="footer-link">NWS Spotter Network</span>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2025 Storm Hawks Severe Weather Team. All rights reserved.</div>
-        <div>SYS_VERSION 2.4.0 · STATUS: NOMINAL</div>
+        <div>&copy; 2025 Storm Hawks Weather Intercept Team. All rights reserved.</div>
+        <div>COMMAND CONSOLE v3.1.0 · UTC TIMESTAMP: 2025-02-28 Z</div>
       </div>
     </div>
   </footer>
 
   <!-- ==========================================================================
-       CHASE LOG MODAL
+       MODAL VIEW
        ========================================================================== -->
   <div class="modal-overlay" id="log-modal" onclick="closeModalOnOverlay(event)">
-    <div class="modal-box">
+    <div class="modal-box tactical-frame">
       <button class="modal-close" onclick="closeModal()">&times;</button>
-      <div id="modal-content">
-        <!-- Injected via JavaScript -->
-      </div>
+      <div id="modal-content"></div>
     </div>
   </div>
 
   <!-- ==========================================================================
-       JAVASCRIPT LOGIC
+       JAVASCRIPT LOGIC & CANVAS RADAR ANIMATIONS
        ========================================================================== -->
   <script>
-    // State management
     let isLive = false;
 
-    // Log detail database
+    // Log Detail Database
     const logDetails = {
       'il-ef2': {
         title: 'Illinois EF-2 Tornado Intercept',
@@ -2244,20 +2273,20 @@
         badgeClass: 'badge-ef2',
         body: `
           <p style="margin-bottom: 1rem; color: var(--text-muted);">
-            On July 27, 2024, Hawk-1 and Hawk-2 intercepted a violent mesocyclone developing near Oakdale in Washington County, Illinois.
-            The storm exhibited exceptional low-level rotation on NEXRAD Level-II velocity scans, prompting a tornado warning.
+            On July 27, 2024, Hawk-1 and Hawk-2 intercepted a tornadic mesocyclone near Oakdale, IL.
+            NEXRAD Doppler velocity signatures indicated extreme rotational shear prior to touchdown.
           </p>
           <p style="margin-bottom: 1rem; color: var(--text-muted);">
-            Our crew deployed a hardened surface atmospheric pressure probe array 300 yards south of the condensation funnel track.
-            Telemetry recorded a sharp 14.2 mb pressure drop within 45 seconds as the tornadic core passed, with peak surface wind gusts measured between 130 and 140 mph.
+            Our surface probe array deployed 300 yards south of the condensation funnel path recorded a <strong>14.2 mb pressure drop</strong>
+            and peak wind gusts of <strong>138.4 mph</strong> during core passage.
           </p>
-          <div style="background-color: var(--bg-surface-elevated); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-subtle); margin-top: 1rem;">
-            <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan-light); margin-bottom: 0.5rem; font-weight: 700;">NWS RELAY TIMELINE:</div>
-            <ul style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-muted); list-style: none; display: flex; flex-direction: column; gap: 0.375rem;">
-              <li>• 18:42 UTC - Wall cloud funnel rotation observed; ground contact confirmed.</li>
-              <li>• 18:43 UTC - Immediate voice relay transmitted to NWS WFO St. Louis desk.</li>
-              <li>• 18:45 UTC - Peak surface probe velocity captured at 138.4 mph.</li>
-            </ul>
+          <div style="background-color: var(--bg-surface-elevated); padding: 1rem; border-radius: 6px; border: 1px solid var(--border-subtle);">
+            <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan-light); font-weight: 700; margin-bottom: 0.5rem;">NWS LOG SUMMARY:</div>
+            <div style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-muted);">
+              • 18:42 Z - Wall cloud funnel rot confirmed.<br>
+              • 18:43 Z - NWS St. Louis warning desk notified.<br>
+              • 18:45 Z - Surface probe wind peak: 138.4 MPH.
+            </div>
           </div>
         `
       },
@@ -2269,11 +2298,10 @@
         badgeClass: 'badge-funnel',
         body: `
           <p style="margin-bottom: 1rem; color: var(--text-muted);">
-            Tactical positioning along the South Carolina coastline allowed Hawk-1 to track a rapidly forming sea-breeze convergence funnel cloud near Charleston.
+            Hawk-1 tracked a sea-breeze convergence funnel cloud extending over coastal waters near Charleston harbor.
           </p>
           <p style="margin-bottom: 1rem; color: var(--text-muted);">
-            High-frame-rate optical cameras documented intense condensation funnel rotation extending approximately 60% of the distance from cloud base to surface.
-            NWS spotter notification was dispatched immediately. Rotation dissolved over coastal waters after 8 minutes without ground impact.
+            Optical high-speed photography confirmed rapid low-level rotation for 8 minutes before cloud-base dissipation.
           </p>
         `
       },
@@ -2285,17 +2313,143 @@
         badgeClass: 'badge-tropical',
         body: `
           <p style="margin-bottom: 1rem; color: var(--text-muted);">
-            Deployed a stationary surface weather station ahead of tropical rainband landfall along Navarre Beach, Florida.
+            Stationary surface anemometer deployment along Navarre Beach during rainband landfall.
           </p>
           <p style="margin-bottom: 1rem; color: var(--text-muted);">
-            Equipment recorded continuous sustained winds of 48 mph with peak gusts to 68 mph during the core pass.
-            Barometric telemetry data was compiled into post-storm archives for hurricane boundary layer analysis.
+            Logged continuous sustained gale-force winds of 48 mph with peak gusts to 68 mph.
           </p>
         `
       }
     };
 
-    // Toggle Live Operational State (Demo feature)
+    // Hero Canvas Radar Scope Animation
+    const heroCanvas = document.getElementById('hero-radar-canvas');
+    const heroCtx = heroCanvas.getContext('2d');
+    let sweepAngle = 0;
+
+    function drawHeroRadar() {
+      const width = heroCanvas.width;
+      const height = heroCanvas.height;
+      const centerX = width / 2;
+      const centerY = height / 2;
+      const radius = width / 2 - 10;
+
+      heroCtx.clearRect(0, 0, width, height);
+
+      // Background Grid Circles
+      heroCtx.strokeStyle = 'rgba(56, 189, 248, 0.15)';
+      heroCtx.lineWidth = 1;
+
+      for (let r = radius / 3; r <= radius; r += radius / 3) {
+        heroCtx.beginPath();
+        heroCtx.arc(centerX, centerY, r, 0, Math.PI * 2);
+        heroCtx.stroke();
+      }
+
+      // Crosshair lines
+      heroCtx.beginPath();
+      heroCtx.moveTo(centerX, 0);
+      heroCtx.lineTo(centerX, height);
+      heroCtx.moveTo(0, centerY);
+      heroCtx.lineTo(width, centerY);
+      heroCtx.stroke();
+
+      // Simulated Hook Echo Storm Cell
+      heroCtx.save();
+      heroCtx.translate(centerX + 30, centerY - 25);
+
+      // Reflectivity Gradient
+      const grad = heroCtx.createRadialGradient(0, 0, 5, 0, 0, 45);
+      grad.addColorStop(0, '#d946ef');
+      grad.addColorStop(0.3, '#ef4444');
+      grad.addColorStop(0.6, '#f59e0b');
+      grad.addColorStop(1, 'transparent');
+
+      heroCtx.fillStyle = grad;
+      heroCtx.beginPath();
+      heroCtx.arc(0, 0, 45, 0, Math.PI * 2);
+      heroCtx.fill();
+      heroCtx.restore();
+
+      // Rotating Sweep Line
+      heroCtx.save();
+      heroCtx.translate(centerX, centerY);
+      heroCtx.rotate(sweepAngle);
+
+      const sweepGrad = heroCtx.createConicGradient(0, 0, 0);
+      sweepGrad.addColorStop(0, 'rgba(16, 185, 129, 0.6)');
+      sweepGrad.addColorStop(0.15, 'rgba(16, 185, 129, 0)');
+
+      heroCtx.fillStyle = sweepGrad;
+      heroCtx.beginPath();
+      heroCtx.moveTo(0, 0);
+      heroCtx.arc(0, 0, radius, 0, Math.PI * 0.4);
+      heroCtx.fill();
+
+      heroCtx.restore();
+
+      sweepAngle += 0.03;
+      requestAnimationFrame(drawHeroRadar);
+    }
+    drawHeroRadar();
+
+    // Main Canvas Radar Overlay Rendering
+    const mainCanvas = document.getElementById('main-radar-canvas');
+    const mainCtx = mainCanvas.getContext('2d');
+
+    function drawMainRadar() {
+      const w = mainCanvas.width;
+      const h = mainCanvas.height;
+
+      mainCtx.clearRect(0, 0, w, h);
+
+      // Radar Grid Lines
+      mainCtx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+      mainCtx.lineWidth = 1;
+
+      for (let x = 0; x < w; x += 40) {
+        mainCtx.beginPath();
+        mainCtx.moveTo(x, 0);
+        mainCtx.lineTo(x, h);
+        mainCtx.stroke();
+      }
+      for (let y = 0; y < h; y += 40) {
+        mainCtx.beginPath();
+        mainCtx.moveTo(0, y);
+        mainCtx.lineTo(w, y);
+        mainCtx.stroke();
+      }
+    }
+    drawMainRadar();
+
+    // Telemetry Canvas Sparklines
+    function drawSparkline(canvasId, points, color) {
+      const c = document.getElementById(canvasId);
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const w = c.width;
+      const h = c.height;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+
+      points.forEach((pt, i) => {
+        const x = (i / (points.length - 1)) * w;
+        const y = h - (pt / 100) * (h - 12) - 6;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+
+      ctx.stroke();
+    }
+
+    drawSparkline('chart-ef2', [20, 25, 30, 45, 95, 80, 40, 25, 20], '#ef4444');
+    drawSparkline('chart-sc', [15, 20, 35, 60, 50, 30, 20, 15], '#f59e0b');
+    drawSparkline('chart-fl', [40, 45, 50, 55, 68, 62, 58, 48], '#38bdf8');
+
+    // Operational Live State Toggle Button
     document.getElementById('live-toggle-btn').addEventListener('click', function() {
       isLive = !isLive;
       updateOperationalState();
@@ -2309,9 +2463,8 @@
       const heroBadge = document.getElementById('hero-badge');
       const heroDot = document.getElementById('hero-dot');
       const heroText = document.getElementById('hero-badge-text');
-      const primaryCta = document.getElementById('primary-cta-btn');
+      const primaryCta = document.getElementById('hero-primary-cta');
 
-      // Strip Cards
       const card1Dot = document.getElementById('strip-card1-dot');
       const card1Val = document.getElementById('strip-card1-val');
       const card1Sub = document.getElementById('strip-card1-sub');
@@ -2325,62 +2478,53 @@
       const card4Val = document.getElementById('strip-card4-val');
       const card4Sub = document.getElementById('strip-card4-sub');
 
-      // Stream Views
       const streamHeaderDot = document.getElementById('stream-header-dot');
       const streamHeaderTitle = document.getElementById('stream-header-title');
       const streamOfflineView = document.getElementById('stream-offline-view');
       const streamLiveView = document.getElementById('stream-live-view');
 
-      // Map Views
       const mapHeaderDot = document.getElementById('map-header-dot');
       const mapHeaderStatus = document.getElementById('map-header-status');
-      const mapOfflineState = document.getElementById('map-offline-state');
-      const mapLiveState = document.getElementById('map-live-state');
+      const mapOfflineOverlay = document.getElementById('map-offline-overlay');
 
       if (isLive) {
-        // LIVE STATE
         headerPill.classList.add('is-live');
         headerDot.className = 'status-dot dot-live';
         headerText.textContent = 'LIVE NOW';
 
         heroDot.className = 'status-dot dot-live';
         heroText.textContent = '🔴 LIVESTREAM ACTIVE · FIELD DEPLOYED';
-        heroBadge.style.borderColor = 'rgba(239, 68, 68, 0.4)';
-        heroBadge.style.backgroundColor = 'rgba(239, 68, 68, 0.1)';
+        heroBadge.style.borderColor = 'rgba(239, 68, 68, 0.5)';
+        heroBadge.style.backgroundColor = 'rgba(239, 68, 68, 0.12)';
         heroBadge.style.color = '#fca5a5';
 
-        primaryCta.textContent = '🔴 Watch Live Intercept Stream';
+        primaryCta.textContent = '🔴 Watch Live Intercept';
         primaryCta.style.backgroundColor = '#ef4444';
 
-        // Strip
         card1Dot.className = 'status-dot dot-live';
         card1Val.textContent = 'LIVE BROADCAST';
         card1Val.style.color = '#fca5a5';
-        card1Sub.textContent = '1080p60 Stream Active';
+        card1Sub.textContent = '1080p60 Feed Active';
 
         card2Val.textContent = '2 UNITS DEPLOYED';
         card2Sub.textContent = 'Hawk-1 & Hawk-2 In Field';
 
         card3Val.textContent = 'S. ILLINOIS CORRIDOR';
-        card3Sub.textContent = 'Mesocyclone Intercept';
+        card3Sub.textContent = 'Tornadic Mesocyclone Intercept';
 
         card4Val.textContent = 'JUST NOW';
-        card4Sub.textContent = 'Tornado Warning Relay Active';
+        card4Sub.textContent = 'Tornado Warning Spotter Relay';
 
-        // Stream
         streamHeaderDot.className = 'status-dot dot-live';
-        streamHeaderTitle.textContent = '🔴 LIVE FEED 01: HAWK-1 PRIMARY CAMERA ARRAY';
+        streamHeaderTitle.textContent = '🔴 LIVE BROADCAST // HAWK-1 OPTICAL ARRAY';
         streamOfflineView.style.display = 'none';
         streamLiveView.classList.add('is-active');
 
-        // Map
         mapHeaderDot.className = 'status-dot dot-live';
-        mapHeaderStatus.textContent = 'MAP CONSOLE: 🔴 LIVE TRACKING ACTIVE';
-        mapOfflineState.style.display = 'none';
-        mapLiveState.classList.add('is-active');
-
+        mapHeaderStatus.textContent = 'MAP CONSOLE: 🔴 LIVE TELEMETRY ACTIVE';
+        mapOfflineOverlay.style.opacity = '0';
+        mapOfflineOverlay.style.pointerEvents = 'none';
       } else {
-        // OFFLINE STATE
         headerPill.classList.remove('is-live');
         headerDot.className = 'status-dot dot-offline';
         headerText.textContent = 'OFFLINE';
@@ -2396,49 +2540,46 @@
             <polygon points="5 3 19 12 5 21 5 3"></polygon>
           </svg> Watch Live Stream
         `;
-        primaryCta.style.backgroundColor = 'var(--accent-blue)';
+        primaryCta.style.backgroundColor = 'var(--accent-blue-bright)';
 
-        // Strip
         card1Dot.className = 'status-dot dot-offline';
         card1Val.textContent = 'OFFLINE';
-        card1Val.style.color = 'var(--text-main)';
+        card1Val.style.color = 'var(--text-primary)';
         card1Sub.textContent = 'Standby mode';
 
         card2Val.textContent = '0 UNITS DEPLOYED';
         card2Sub.textContent = 'Hawk-1 & Hawk-2 staged';
 
         card3Val.textContent = 'CENTRAL PLAINS';
-        card3Sub.textContent = 'Monitoring Meso-Corridor';
+        card3Sub.textContent = 'Monitoring Meso-Initiation';
 
         card4Val.textContent = '14m AGO';
-        card4Sub.textContent = 'Routine Mesoscale Analysis';
+        card4Sub.textContent = 'Routine Mesoanalysis';
 
-        // Stream
         streamHeaderDot.className = 'status-dot dot-offline';
-        streamHeaderTitle.textContent = 'FEED 01: HAWK-1 PRIMARY CAMERA ARRAY';
+        streamHeaderTitle.textContent = 'PRIMARY FEED // HAWK-1 OPTICAL ARRAY';
         streamOfflineView.style.display = 'flex';
         streamLiveView.classList.remove('is-active');
 
-        // Map
         mapHeaderDot.className = 'status-dot dot-offline';
         mapHeaderStatus.textContent = 'MAP CONSOLE: STANDBY';
-        mapOfflineState.style.display = 'flex';
-        mapLiveState.classList.remove('is-active');
+        mapOfflineOverlay.style.opacity = '1';
+        mapOfflineOverlay.style.pointerEvents = 'all';
       }
     }
 
-    // Modal Logic
-    function openModal(logId) {
-      const data = logDetails[logId];
+    // Modal Control
+    function openModal(id) {
+      const data = logDetails[id];
       if (!data) return;
 
-      const modalContent = document.getElementById('modal-content');
-      modalContent.innerHTML = `
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
         <div style="margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between;">
-          <span class="log-type-badge ${data.badgeClass}">${data.badge}</span>
+          <span class="log-badge ${data.badgeClass}">${data.badge}</span>
           <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-subtle);">${data.date}</span>
         </div>
-        <h3 style="font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem;">${data.title}</h3>
+        <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">${data.title}</h3>
         <div style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent-cyan-light); margin-bottom: 1.5rem;">${data.location}</div>
         <div>${data.body}</div>
       `;
@@ -2451,34 +2592,20 @@
     }
 
     function closeModalOnOverlay(e) {
-      if (e.target.id === 'log-modal') {
-        closeModal();
-      }
+      if (e.target.id === 'log-modal') closeModal();
     }
 
-    // Form Handling Simulation
     function handleFormSubmit(e) {
       e.preventDefault();
-      const successMsg = document.getElementById('form-success');
-      successMsg.style.display = 'block';
+      document.getElementById('form-success').style.display = 'block';
       document.getElementById('contact-form').reset();
-
       setTimeout(() => {
-        successMsg.style.display = 'none';
-      }, 6000);
+        document.getElementById('form-success').style.display = 'none';
+      }, 5000);
     }
 
-    // Mobile Navigation Toggle
     document.getElementById('mobile-toggle').addEventListener('click', function() {
-      const menu = document.getElementById('nav-menu');
-      menu.classList.toggle('mobile-open');
-    });
-
-    // Close mobile nav when link clicked
-    document.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('nav-menu').classList.remove('mobile-open');
-      });
+      document.getElementById('nav-menu').classList.toggle('mobile-open');
     });
   </script>
 </body>
